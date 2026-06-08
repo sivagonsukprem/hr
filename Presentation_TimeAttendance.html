@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>สรุปวิเคราะห์ Time Attendance · 11–16 พ.ค.</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06080f; --surface:#0d1117; --card:rgba(255,255,255,0.04);
+  --border:rgba(255,255,255,0.08); --border-l:rgba(255,255,255,0.14);
+  --indigo:#6366f1; --emerald:#10b981; --amber:#f59e0b; --rose:#f43f5e; --blue:#3b82f6;
+  --t1:#f1f5f9; --t2:#94a3b8; --t3:#64748b;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Sarabun',sans-serif;background:var(--bg);color:var(--t1);line-height:1.5;
+  background-image:radial-gradient(circle at 15% 10%,rgba(99,102,241,0.10),transparent 40%),
+                   radial-gradient(circle at 85% 90%,rgba(16,185,129,0.08),transparent 45%);
+  min-height:100vh;}
+::-webkit-scrollbar{width:8px;}::-webkit-scrollbar-thumb{background:rgba(99,102,241,0.4);border-radius:4px;}
+.wrap{max-width:1080px;margin:0 auto;padding:40px 28px 80px;}
+
+/* Header */
+.hero{text-align:center;margin-bottom:44px;padding:36px 24px;border-radius:24px;
+  background:linear-gradient(135deg,rgba(99,102,241,0.14),rgba(139,92,246,0.06));
+  border:1px solid rgba(99,102,241,0.22);position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-50%;right:-10%;width:300px;height:300px;
+  background:radial-gradient(circle,rgba(99,102,241,0.25),transparent 70%);}
+.hero .badge{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:#a5b4fc;background:rgba(99,102,241,0.18);padding:6px 16px;border-radius:30px;margin-bottom:16px;}
+.hero h1{font-size:32px;font-weight:800;letter-spacing:-.02em;position:relative;}
+.hero .grad{background:linear-gradient(135deg,#818cf8,#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero p{color:var(--t2);font-size:15px;margin-top:10px;position:relative;}
+.hero .meta{display:flex;gap:24px;justify-content:center;margin-top:22px;flex-wrap:wrap;position:relative;}
+.hero .meta div{font-size:13px;color:var(--t3);}
+.hero .meta b{color:var(--t1);font-size:20px;font-weight:800;display:block;}
+
+/* Section */
+.sec{margin-bottom:40px;}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:18px;}
+.sec-num{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:15px;font-weight:800;color:#fff;flex-shrink:0;}
+.sec-head h2{font-size:20px;font-weight:800;}
+.sec-head p{font-size:13px;color:var(--t3);}
+
+/* KPI grid */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;position:relative;overflow:hidden;}
+.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.kpi.indigo::before{background:linear-gradient(90deg,#6366f1,#8b5cf6);}
+.kpi.emerald::before{background:linear-gradient(90deg,#10b981,#34d399);}
+.kpi.amber::before{background:linear-gradient(90deg,#f59e0b,#fbbf24);}
+.kpi.rose::before{background:linear-gradient(90deg,#f43f5e,#fb7185);}
+.kpi .label{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--t3);}
+.kpi .num{font-size:34px;font-weight:800;letter-spacing:-.03em;margin:8px 0 4px;}
+.kpi .sub{font-size:12px;color:var(--t2);}
+
+/* Card */
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:24px;}
+.card h3{font-size:15px;font-weight:700;margin-bottom:16px;}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+
+/* Insight box */
+.insight{background:linear-gradient(135deg,rgba(245,158,11,0.10),rgba(244,63,94,0.05));
+  border:1px solid rgba(245,158,11,0.25);border-radius:14px;padding:16px 20px;margin-top:16px;
+  display:flex;gap:14px;align-items:flex-start;}
+.insight.good{background:linear-gradient(135deg,rgba(16,185,129,0.10),rgba(16,185,129,0.04));border-color:rgba(16,185,129,0.25);}
+.insight .ico{font-size:22px;flex-shrink:0;}
+.insight .txt{font-size:13.5px;color:var(--t2);line-height:1.7;}
+.insight .txt b{color:var(--t1);}
+
+/* List bars */
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.bar-row .nm{font-size:13px;width:150px;flex-shrink:0;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.bar-row .track{flex:1;height:22px;background:rgba(255,255,255,0.04);border-radius:6px;overflow:hidden;position:relative;}
+.bar-row .fill{height:100%;border-radius:6px;display:flex;align-items:center;padding-left:8px;font-size:11px;font-weight:700;color:#fff;}
+
+/* table */
+table{width:100%;border-collapse:collapse;}
+th{text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--t3);padding:10px 12px;border-bottom:1px solid var(--border);}
+td{padding:11px 12px;font-size:13.5px;border-bottom:1px solid rgba(255,255,255,0.04);}
+.chip{display:inline-block;font-size:11px;font-weight:600;padding:2px 9px;border-radius:20px;}
+.chip.g{background:rgba(16,185,129,0.15);color:#34d399;}
+.chip.r{background:rgba(244,63,94,0.15);color:#fb7185;}
+.chip.a{background:rgba(245,158,11,0.15);color:#fbbf24;}
+.chip.b{background:rgba(99,102,241,0.15);color:#a5b4fc;}
+
+/* conclusion */
+.conclusion{background:linear-gradient(135deg,rgba(99,102,241,0.12),rgba(16,185,129,0.06));
+  border:1px solid rgba(99,102,241,0.25);border-radius:20px;padding:32px;text-align:center;}
+.conclusion h2{font-size:22px;font-weight:800;margin-bottom:10px;}
+.conclusion .quote{font-size:16px;color:var(--t2);line-height:1.8;max-width:760px;margin:0 auto;font-style:italic;}
+.pills{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px;}
+.pill{background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:30px;padding:8px 18px;font-size:13px;color:var(--t1);}
+
+.foot{text-align:center;color:var(--t3);font-size:12px;margin-top:40px;line-height:1.8;}
+@media(max-width:760px){.kpi-grid{grid-template-columns:repeat(2,1fr);}.two{grid-template-columns:1fr;}.bar-row .nm{width:110px;}}
+@media print{body{background:#fff;color:#000;}.hero,.card,.kpi,.conclusion{break-inside:avoid;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="badge">รายงานวิเคราะห์ · Time Attendance</div>
+    <h1>สรุปผลวิเคราะห์ <span class="grad">การเข้า-ออกงาน</span></h1>
+    <p>ข้อมูลจากเครื่องสแกนนิ้ว · แผนกประกอบ (SY)</p>
+    <div class="meta">
+      <div><b id="m-emp">44</b>พนักงาน</div>
+      <div><b id="m-days">6</b>วัน (11–16 พ.ค.)</div>
+      <div><b id="m-rec">792</b>records</div>
+      <div><b id="m-shift">07:50</b>เวลาเข้ากะ</div>
+    </div>
+  </div>
+
+  <!-- OVERVIEW KPI -->
+  <div class="sec">
+    <div class="sec-head">
+      <div class="sec-num" style="background:linear-gradient(135deg,#6366f1,#4f46e5);">📊</div>
+      <div><h2>ภาพรวมสำคัญ</h2><p>4 ตัวเลขที่สรุปสถานการณ์ทั้งหมด</p></div>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi emerald"><div class="label">มาทำงาน</div><div class="num" id="k-attend">82.2%</div><div class="sub" id="k-attend-sub">เฉลี่ยตลอดช่วง</div></div>
+      <div class="kpi rose"><div class="label">Scan ขาด/ไม่ครบ</div><div class="num" id="k-miss">343</div><div class="sub">ครั้ง — ประเด็นหลัก</div></div>
+      <div class="kpi amber"><div class="label">OT รวม</div><div class="num" id="k-ot">150.4</div><div class="sub" id="k-ot-sub">ชม. · 24 คนทำ OT</div></div>
+      <div class="kpi indigo"><div class="label">มาตรงเวลา</div><div class="num" id="k-late">99.6%</div><div class="sub">สายแค่ 1 ครั้ง</div></div>
+    </div>
+  </div>
+
+  <!-- 1 SCAN COMPLIANCE -->
+  <div class="sec">
+    <div class="sec-head">
+      <div class="sec-num" style="background:linear-gradient(135deg,#f43f5e,#fb7185);">1</div>
+      <div><h2>วินัยการสแกนนิ้ว — ประเด็นใหญ่ที่สุด</h2><p>พบว่าพนักงานลืมสแกนจำนวนมาก โดยเฉพาะตอนเลิกงาน/OT</p></div>
+    </div>
+    <div class="two">
+      <div class="card">
+        <h3>สัดส่วนการสแกน (264 วัน-คน)</h3>
+        <canvas id="scanChart" height="180"></canvas>
+      </div>
+      <div class="card">
+        <h3>Top 8 พนักงานที่ Scan ขาดบ่อยสุด</h3>
+        <div id="missBars"></div>
+      </div>
+    </div>
+    <div class="insight">
+      <div class="ico">⚠️</div>
+      <div class="txt"><b>Insight:</b> มีการสแกนครบสมบูรณ์เพียง <b>6%</b> เท่านั้น — แทบทุกคนลืมสแกนบางช่วง (มักเป็นตอนเลิกงานหรือเลิก OT)
+      นี่คือ <b>ความเสี่ยงโดยตรงต่อการคำนวณเงินเดือน</b> เพราะระบบไม่รู้เวลาออกที่แท้จริง
+      <br><b>โอกาส:</b> ระบบช่วยตรวจจับจุดนี้อัตโนมัติก่อนปิดรอบเงินเดือน → ลดข้อพิพาทเรื่องเงิน และบังคับวินัยการสแกน</div>
+    </div>
+  </div>
+
+  <!-- 2 OT -->
+  <div class="sec">
+    <div class="sec-head">
+      <div class="sec-num" style="background:linear-gradient(135deg,#f59e0b,#d97706);">2</div>
+      <div><h2>การทำงานล่วงเวลา (OT)</h2><p>มีพนักงาน 24 คน (55%) ทำ OT รวม 150.4 ชม.</p></div>
+    </div>
+    <div class="two">
+      <div class="card">
+        <h3>Top 8 พนักงาน OT สูงสุด (ชม.)</h3>
+        <div id="otBars"></div>
+      </div>
+      <div class="card">
+        <h3>พฤติกรรมเวลา</h3>
+        <table>
+          <tr><td>เวลาเข้างานเช้าเฉลี่ย</td><td style="text-align:right;font-weight:700;color:#34d399;" id="t-avgin">07:37</td></tr>
+          <tr><td>เข้าเร็วสุด</td><td style="text-align:right;font-weight:700;" id="t-minin">07:11</td></tr>
+          <tr><td>เข้าสายสุด</td><td style="text-align:right;font-weight:700;" id="t-maxin">08:26</td></tr>
+          <tr><td>เวลาเข้า OT เฉลี่ย</td><td style="text-align:right;font-weight:700;color:#fbbf24;" id="t-avgotin">17:23</td></tr>
+        </table>
+        <div class="insight good" style="margin-top:14px;">
+          <div class="ico">✅</div>
+          <div class="txt">พนักงานพร้อมทำ OT — เข้า OT เฉลี่ย <b>17:23</b> (ก่อนเวลา 17:30) และเข้างานเช้าเฉลี่ย <b>07:37</b> (เร็วกว่ากะ 13 นาที)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 TREND -->
+  <div class="sec">
+    <div class="sec-head">
+      <div class="sec-num" style="background:linear-gradient(135deg,#10b981,#059669);">3</div>
+      <div><h2>แนวโน้มรายวัน</h2><p>การมาทำงาน · ขาด · OT ในแต่ละวัน</p></div>
+    </div>
+    <div class="card">
+      <canvas id="trendChart" height="90"></canvas>
+    </div>
+    <div class="insight">
+      <div class="ico">📉</div>
+      <div class="txt"><b>Insight:</b> ต้นสัปดาห์ (จ.–อ.) มีคนขาด/หยุดเยอะสุด <b>10–12 คน</b> แล้วลดลงเหลือ <b>6 คน</b> ช่วงท้ายสัปดาห์
+      — มีรูปแบบ "ขาดต้นสัปดาห์" ที่ควรเจาะลึก ขณะที่ OT พุ่งสูงสุดวันที่ 14 (20 คน)</div>
+    </div>
+  </div>
+
+  <!-- 4 WHAT WE GET -->
+  <div class="sec">
+    <div class="sec-head">
+      <div class="sec-num" style="background:linear-gradient(135deg,#3b82f6,#2563eb);">4</div>
+      <div><h2>ข้อมูลนี้ตอบโจทย์อะไรได้บ้าง</h2><p>คุณค่าทางธุรกิจที่ดึงออกมาได้</p></div>
+    </div>
+    <div class="card">
+      <table>
+        <thead><tr><th>มิติ</th><th>สิ่งที่ได้</th><th>ประโยชน์</th></tr></thead>
+        <tbody>
+          <tr><td><span class="chip r">Compliance</span></td><td>เห็น scan ขาดรายคน-รายวัน</td><td>คำนวณเงินเดือนถูกต้อง ลดข้อพิพาท</td></tr>
+          <tr><td><span class="chip a">OT</span></td><td>ชั่วโมง OT + ค่าตอบแทนต่อคน</td><td>คุมต้นทุน OT · เห็นคนแบกงานหนัก</td></tr>
+          <tr><td><span class="chip g">Punctuality</span></td><td>เวลาเข้างานจริงเทียบกะ</td><td>ประเมินวินัยพนักงาน</td></tr>
+          <tr><td><span class="chip b">Payroll</span></td><td>คำนวณเงินเดือน+OT+หัก อัตโนมัติ</td><td>ออกสลิปได้ทันที ลดงาน HR</td></tr>
+          <tr><td><span class="chip b">Trend</span></td><td>รูปแบบการขาดงานรายวัน</td><td>วางแผนกำลังคน</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- CONCLUSION -->
+  <div class="conclusion">
+    <h2>💡 สรุปสำหรับการตัดสินใจ</h2>
+    <div class="quote">
+      "จากข้อมูลเพียง 6 วัน เราเห็นทันทีว่า — พนักงาน<b style="color:#34d399;font-style:normal;"> มาตรงเวลาดีมาก</b>
+      แต่ <b style="color:#fb7185;font-style:normal;">ลืมสแกนออกถึง 343 ครั้ง</b> ซึ่งหากไม่มีระบบตรวจจับ จะคำนวณเงินเดือนผิดทันที
+      ระบบเปลี่ยนข้อมูลดิบจากเครื่องสแกน → เป็น Dashboard ที่ HR เห็นปัญหา คำนวณเงินเดือน-OT และออกสลิปได้ในที่เดียว"
+    </div>
+    <div class="pills">
+      <div class="pill">✅ ลดเวลาทำเงินเดือน</div>
+      <div class="pill">🎯 ตรวจจับ scan ขาดอัตโนมัติ</div>
+      <div class="pill">💰 คุมต้นทุน OT</div>
+      <div class="pill">📊 ตัดสินใจด้วยข้อมูลจริง</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    รายงานนี้สร้างจากข้อมูล Time Attendance จริง (11–16 พ.ค.) · แผนกประกอบ SY 44 คน<br>
+    * ค่าแรง/เงินเดือนเป็นค่าสมมติเพื่อการสาธิต
+  </div>
+</div>
+
+<script>
+const D = {
+  "emp_count": 44,
+  "days": 6,
+  "records": 792,
+  "date_first": "11/5/2026",
+  "date_last": "16/5/2026",
+  "tot_ok": 13,
+  "tot_missing": 343,
+  "tot_absent": 47,
+  "late_count": 1,
+  "late_min": 36,
+  "ot_hr": 150.4,
+  "ot_emp": 24,
+  "avg_in": "07:37",
+  "min_in": "07:11",
+  "max_in": "08:26",
+  "avg_ot_in": "17:23",
+  "top_miss": [
+    [
+      "ชิตูไท้ SI THU HTIKE",
+      13
+    ],
+    [
+      "ซานซานมิ้นSAN SAN MY",
+      13
+    ],
+    [
+      "ดรุณี  กันสิทธิ์",
+      12
+    ],
+    [
+      "ซาซาเพียวZAR ZAR PYA",
+      12
+    ],
+    [
+      "ซอมินคาย",
+      12
+    ],
+    [
+      "อองซานมินAung Chan M",
+      11
+    ],
+    [
+      "นินยูไฮ HNIN YU HLAI",
+      10
+    ],
+    [
+      "วิภาวรรณ",
+      10
+    ]
+  ],
+  "top_ot": [
+    [
+      "โมเททอ่อง",
+      15.1
+    ],
+    [
+      "Phouk พุก",
+      12.0
+    ],
+    [
+      "Leuang เหลือง",
+      9.1
+    ],
+    [
+      "Lita พร",
+      9.1
+    ],
+    [
+      "Phaysan ไพรศาล",
+      9.1
+    ],
+    [
+      "Mai ไหม",
+      9.1
+    ],
+    [
+      "Detty ติ่ง",
+      9.1
+    ],
+    [
+      "ดรุณี  กันสิทธิ์",
+      9.0
+    ]
+  ],
+  "daily": [
+    {
+      "date": "11/5/2026",
+      "present": 34,
+      "absent": 10,
+      "late": 0,
+      "ot": 2
+    },
+    {
+      "date": "12/5/2026",
+      "present": 32,
+      "absent": 12,
+      "late": 0,
+      "ot": 9
+    },
+    {
+      "date": "13/5/2026",
+      "present": 37,
+      "absent": 7,
+      "late": 0,
+      "ot": 14
+    },
+    {
+      "date": "14/5/2026",
+      "present": 38,
+      "absent": 6,
+      "late": 1,
+      "ot": 20
+    },
+    {
+      "date": "15/5/2026",
+      "present": 38,
+      "absent": 6,
+      "late": 0,
+      "ot": 5
+    },
+    {
+      "date": "16/5/2026",
+      "present": 38,
+      "absent": 6,
+      "late": 0,
+      "ot": 0
+    }
+  ],
+  "total_daycnt": 264,
+  "scan_ok_pct": 6.0,
+  "attend_pct": 82.2
+};
+
+// fill meta
+document.getElementById('m-emp').textContent=D.emp_count;
+document.getElementById('m-days').textContent=D.days;
+document.getElementById('m-rec').textContent=D.records.toLocaleString();
+document.getElementById('k-attend').textContent=D.attend_pct+'%';
+document.getElementById('k-miss').textContent=D.tot_missing;
+document.getElementById('k-ot').textContent=D.ot_hr;
+document.getElementById('k-ot-sub').textContent='ชม. · '+D.ot_emp+' คนทำ OT';
+const latePct = (100 - (D.late_count/D.records*100)).toFixed(1);
+document.getElementById('k-late').textContent=latePct+'%';
+document.getElementById('t-avgin').textContent=D.avg_in;
+document.getElementById('t-minin').textContent=D.min_in;
+document.getElementById('t-maxin').textContent=D.max_in;
+document.getElementById('t-avgotin').textContent=D.avg_ot_in;
+
+// scan donut
+new Chart(document.getElementById('scanChart'),{type:'doughnut',
+  data:{labels:['Scan ครบ','Scan ขาด/ไม่ครบ','ขาด/หยุดงาน'],
+    datasets:[{data:[D.tot_ok, D.total_daycnt-D.tot_ok-D.tot_absent, D.tot_absent],
+      backgroundColor:['#10b981','#f43f5e','#64748b'],borderWidth:0,hoverOffset:8}]},
+  options:{plugins:{legend:{position:'bottom',labels:{color:'#94a3b8',font:{size:12},padding:14}}},cutout:'62%'}
+});
+
+// miss bars
+const maxMiss=Math.max(...D.top_miss.map(x=>x[1]));
+document.getElementById('missBars').innerHTML=D.top_miss.map(([n,c])=>`
+  <div class="bar-row"><div class="nm" title="${n}">${n}</div>
+  <div class="track"><div class="fill" style="width:${c/maxMiss*100}%;background:linear-gradient(90deg,#f43f5e,#fb7185);">${c}</div></div></div>`).join('');
+
+// ot bars
+const maxOt=Math.max(...D.top_ot.map(x=>x[1]));
+document.getElementById('otBars').innerHTML=D.top_ot.map(([n,h])=>`
+  <div class="bar-row"><div class="nm" title="${n}">${n}</div>
+  <div class="track"><div class="fill" style="width:${h/maxOt*100}%;background:linear-gradient(90deg,#f59e0b,#fbbf24);">${h} ชม.</div></div></div>`).join('');
+
+// trend chart
+new Chart(document.getElementById('trendChart'),{type:'line',
+  data:{labels:D.daily.map(d=>{const p=d.date.split('/');return p[0]+'/'+p[1];}),
+    datasets:[
+      {label:'มาทำงาน',data:D.daily.map(d=>d.present),borderColor:'#10b981',backgroundColor:'rgba(16,185,129,0.1)',tension:.4,fill:true,borderWidth:2,pointRadius:4,pointBackgroundColor:'#10b981'},
+      {label:'ขาด/หยุด',data:D.daily.map(d=>d.absent),borderColor:'#f43f5e',backgroundColor:'rgba(244,63,94,0.08)',tension:.4,fill:true,borderWidth:2,pointRadius:4,pointBackgroundColor:'#f43f5e'},
+      {label:'มี OT',data:D.daily.map(d=>d.ot),borderColor:'#f59e0b',backgroundColor:'rgba(245,158,11,0.06)',tension:.4,fill:true,borderWidth:2,pointRadius:4,pointBackgroundColor:'#f59e0b'},
+    ]},
+  options:{plugins:{legend:{position:'bottom',labels:{color:'#94a3b8',font:{size:12},padding:16,boxWidth:10}}},
+    scales:{x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#64748b'}},
+            y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#64748b'},beginAtZero:true}}}
+});
+</script>
+</body>
+</html>
