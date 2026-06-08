@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HR Payroll System — เมนูหลัก</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06080f; --card:rgba(255,255,255,0.04);
+  --border:rgba(255,255,255,0.08); --border-l:rgba(255,255,255,0.14);
+  --indigo:#6366f1; --emerald:#10b981; --rose:#f43f5e;
+  --t1:#f1f5f9; --t2:#94a3b8; --t3:#64748b;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Sarabun',sans-serif;background:var(--bg);color:var(--t1);min-height:100vh;
+  display:flex;align-items:center;justify-content:center;padding:24px;
+  background-image:radial-gradient(circle at 15% 12%,rgba(99,102,241,0.12),transparent 42%),
+                   radial-gradient(circle at 85% 88%,rgba(16,185,129,0.09),transparent 46%);}
+.container{width:100%;max-width:560px;}
+
+/* Logo / Header */
+.brand{text-align:center;margin-bottom:38px;}
+.brand .logo{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,#6366f1,#4f46e5);
+  display:inline-flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#fff;
+  box-shadow:0 8px 30px rgba(99,102,241,0.45);margin-bottom:18px;}
+.brand h1{font-size:28px;font-weight:800;letter-spacing:-.02em;}
+.brand .grad{background:linear-gradient(135deg,#818cf8,#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.brand p{color:var(--t2);font-size:14px;margin-top:8px;}
+
+/* Menu cards */
+.menu{display:flex;flex-direction:column;gap:14px;}
+.menu-item{display:flex;align-items:center;gap:18px;text-decoration:none;cursor:pointer;
+  background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px 24px;
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s,border-color .25s;
+  position:relative;overflow:hidden;}
+.menu-item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;transition:width .25s;}
+.menu-item:hover{transform:translateY(-3px);border-color:var(--border-l);box-shadow:0 14px 38px rgba(0,0,0,0.4);}
+.menu-item:hover::before{width:6px;}
+.menu-item.indigo::before{background:linear-gradient(180deg,#6366f1,#8b5cf6);}
+.menu-item.emerald::before{background:linear-gradient(180deg,#10b981,#34d399);}
+.menu-item.rose::before{background:linear-gradient(180deg,#f43f5e,#fb7185);}
+.mi-icon{width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  font-size:26px;flex-shrink:0;}
+.menu-item.indigo .mi-icon{background:rgba(99,102,241,0.15);}
+.menu-item.emerald .mi-icon{background:rgba(16,185,129,0.15);}
+.menu-item.rose .mi-icon{background:rgba(244,63,94,0.15);}
+.mi-text{flex:1;min-width:0;}
+.mi-text .t{font-size:17px;font-weight:700;color:var(--t1);}
+.mi-text .d{font-size:12.5px;color:var(--t3);margin-top:3px;}
+.mi-arrow{font-size:20px;color:var(--t3);transition:transform .25s,color .25s;flex-shrink:0;}
+.menu-item:hover .mi-arrow{transform:translateX(4px);color:var(--t1);}
+
+.foot{text-align:center;color:var(--t3);font-size:11.5px;margin-top:32px;line-height:1.8;}
+
+/* Exit overlay */
+#exit-msg{display:none;position:fixed;inset:0;background:rgba(6,8,15,0.96);z-index:99;
+  flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;}
+#exit-msg.show{display:flex;}
+#exit-msg .ec{font-size:48px;margin-bottom:16px;}
+#exit-msg h2{font-size:20px;font-weight:700;}
+#exit-msg p{color:var(--t2);font-size:14px;margin-top:8px;}
+#exit-msg button{margin-top:22px;background:rgba(255,255,255,0.06);border:1px solid var(--border-l);
+  color:var(--t1);padding:10px 24px;border-radius:10px;font-size:13.5px;cursor:pointer;font-family:inherit;}
+#exit-msg button:hover{background:rgba(255,255,255,0.1);}
+
+@media(max-width:480px){.menu-item{padding:18px;}.mi-icon{width:46px;height:46px;font-size:22px;}}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Brand -->
+  <div class="brand">
+    <div class="logo">HR</div>
+    <h1>HR Payroll <span class="grad">System</span></h1>
+    <p>โรงงาน ABC จำกัด · ระบบบริหารเวลาและเงินเดือนจากการสแกนนิ้ว</p>
+  </div>
+
+  <!-- Menu -->
+  <div class="menu">
+
+    <!-- 1. Presentation -->
+    <a class="menu-item emerald" href="Presentation_TimeAttendance.html">
+      <div class="mi-icon">📊</div>
+      <div class="mi-text">
+        <div class="t">สิ่งที่ได้จากโปรแกรม</div>
+        <div class="d">สรุปผลวิเคราะห์ข้อมูล Time Attendance (สำหรับนำเสนอ)</div>
+      </div>
+      <div class="mi-arrow">→</div>
+    </a>
+
+    <!-- 2. HR Payroll Program -->
+    <a class="menu-item indigo" href="hr-payroll.html">
+      <div class="mi-icon">💼</div>
+      <div class="mi-text">
+        <div class="t">โปรแกรม HR Payroll</div>
+        <div class="d">เข้าสู่ระบบจริง · Dashboard · เงินเดือน · OT · สลิป</div>
+      </div>
+      <div class="mi-arrow">→</div>
+    </a>
+
+    <!-- 3. Exit -->
+    <a class="menu-item rose" onclick="doExit();return false;">
+      <div class="mi-icon">✕</div>
+      <div class="mi-text">
+        <div class="t">ออกจากหน้าจอนี้</div>
+        <div class="d">ปิดหน้าต่างนี้</div>
+      </div>
+      <div class="mi-arrow">→</div>
+    </a>
+
+  </div>
+
+  <div class="foot">
+    ระบบ HR Payroll · ข้อมูลจาก Time Attendance (11–16 พ.ค.)<br>
+    เลือกเมนูเพื่อเริ่มใช้งาน
+  </div>
+</div>
+
+<!-- Exit fallback message -->
+<div id="exit-msg">
+  <div class="ec">👋</div>
+  <h2>ปิดหน้าต่างนี้ได้เลย</h2>
+  <p>ขอบคุณที่ใช้งานระบบ HR Payroll<br>คุณสามารถปิดแท็บ/หน้าต่างเบราว์เซอร์นี้ได้</p>
+  <button onclick="document.getElementById('exit-msg').classList.remove('show')">← กลับไปเมนู</button>
+</div>
+
+<script>
+function doExit(){
+  // พยายามปิดหน้าต่าง (ได้เฉพาะแท็บที่เปิดด้วยสคริปต์)
+  window.open('','_self');
+  window.close();
+  // ถ้าปิดไม่ได้ (เบราว์เซอร์ส่วนใหญ่) แสดงข้อความ fallback
+  setTimeout(function(){
+    document.getElementById('exit-msg').classList.add('show');
+  }, 120);
+}
+</script>
+</body>
+</html>
